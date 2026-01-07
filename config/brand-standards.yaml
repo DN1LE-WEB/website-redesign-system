@@ -1,0 +1,108 @@
+# Brand Standards Configuration
+# Website Redesign System
+
+color_extraction:
+  # Methods for extracting colors
+  methods:
+    - css_variables
+    - inline_styles
+    - computed_styles
+    - image_sampling
+
+  # Color categories to identify
+  categories:
+    primary:
+      selectors: ["header", ".primary", "[class*='primary']", ".brand"]
+      css_properties: ["background-color", "color", "border-color"]
+
+    secondary:
+      selectors: [".secondary", "[class*='secondary']", "nav"]
+      css_properties: ["background-color", "color"]
+
+    accent:
+      selectors: ["button", ".btn", ".cta", "a:hover"]
+      css_properties: ["background-color", "color"]
+
+    background:
+      selectors: ["body", "main", ".container", "section"]
+      css_properties: ["background-color"]
+
+    text:
+      selectors: ["body", "p", "span", "h1", "h2", "h3"]
+      css_properties: ["color"]
+
+typography_extraction:
+  # Font detection
+  heading_selectors:
+    - "h1"
+    - "h2"
+    - "h3"
+    - ".heading"
+    - "[class*='title']"
+
+  body_selectors:
+    - "body"
+    - "p"
+    - ".content"
+    - "article"
+
+  # Properties to extract
+  properties:
+    - font-family
+    - font-size
+    - font-weight
+    - line-height
+    - letter-spacing
+    - text-transform
+
+visual_style:
+  # Border radius patterns
+  border_radius:
+    selectors: ["button", ".card", "input", "img"]
+    classify:
+      sharp: "0-2px"
+      subtle: "3-8px"
+      rounded: "9-16px"
+      pill: "17px+"
+
+  # Shadow patterns
+  shadows:
+    selectors: [".card", "header", "button", "nav"]
+    classify:
+      none: "no shadow"
+      subtle: "0-4px blur"
+      medium: "5-16px blur"
+      dramatic: "17px+ blur"
+
+  # Spacing analysis
+  spacing:
+    analyze_padding: true
+    analyze_margin: true
+    detect_scale: true  # 4px, 8px, 16px, etc.
+
+logo_detection:
+  # Priority order for logo detection
+  selectors:
+    - "header a[href='/'] img"
+    - "header .logo img"
+    - ".site-logo img"
+    - "[class*='logo'] img"
+    - "header svg"
+
+  # Validation
+  min_width: 50
+  max_width: 400
+  aspect_ratio_range: [1, 5]  # width/height
+
+voice_tone_analysis:
+  # Analyze text patterns
+  analyze_headlines: true
+  analyze_ctas: true
+  analyze_descriptions: true
+
+  # Classification
+  formality_indicators:
+    formal: ["discover", "explore", "experience", "premium", "exclusive"]
+    casual: ["hey", "awesome", "cool", "check out", "grab"]
+    professional: ["solutions", "services", "expertise", "quality"]
+    playful: ["fun", "love", "amazing", "wow", "!"]

@@ -1,0 +1,223 @@
+# Industry Theme Mappings
+# Website Redesign System
+
+industries:
+  fashion_apparel:
+    name: "Fashion & Apparel"
+    keywords: ["clothing", "fashion", "apparel", "dress", "shirt", "pants", "shoes", "accessories"]
+    aesthetic: "editorial, high-contrast, image-forward"
+    typography:
+      heading: "elegant serif or bold sans-serif"
+      body: "clean sans-serif"
+      recommended_fonts:
+        - { heading: "Playfair Display", body: "Inter" }
+        - { heading: "Cormorant Garamond", body: "Montserrat" }
+        - { heading: "Bebas Neue", body: "Source Sans Pro" }
+    colors:
+      palette_style: "neutral with seasonal accents"
+      typical_primary: ["#000000", "#1a1a1a", "#2c2c2c"]
+      typical_accent: ["#c9a050", "#e63946", "#457b9d"]
+    layout:
+      style: "asymmetric grids, large imagery"
+      product_grid: "2-4 columns"
+      image_ratio: "3:4 or 2:3"
+
+  outdoor_apparel:
+    name: "Outdoor & Adventure"
+    keywords: ["outdoor", "camping", "hiking", "adventure", "gear", "trail", "wilderness"]
+    aesthetic: "rugged, natural, adventure-inspired"
+    typography:
+      heading: "bold condensed or slab serif"
+      body: "readable sans-serif"
+      recommended_fonts:
+        - { heading: "Oswald", body: "Open Sans" }
+        - { heading: "Roboto Condensed", body: "Roboto" }
+        - { heading: "Archivo Black", body: "Source Sans Pro" }
+    colors:
+      palette_style: "earth tones and natural colors"
+      typical_primary: ["#2d3e2f", "#4a5043", "#3d4f4f"]
+      typical_accent: ["#d4a84b", "#c45c3e", "#6b8e6b"]
+    layout:
+      style: "full-bleed imagery, clear product focus"
+      product_grid: "3-4 columns"
+      image_ratio: "1:1 or 4:3"
+
+  food_beverage:
+    name: "Food & Beverage"
+    keywords: ["food", "coffee", "tea", "restaurant", "bakery", "gourmet", "organic"]
+    aesthetic: "warm, appetizing, artisanal"
+    typography:
+      heading: "friendly serif or script accent"
+      body: "warm sans-serif"
+      recommended_fonts:
+        - { heading: "Lora", body: "Nunito Sans" }
+        - { heading: "Merriweather", body: "Open Sans" }
+        - { heading: "Abril Fatface", body: "Lato" }
+    colors:
+      palette_style: "warm and appetizing"
+      typical_primary: ["#4a3728", "#6b4423", "#2c1810"]
+      typical_accent: ["#d4a574", "#e8c07d", "#7d9b76"]
+    layout:
+      style: "warm photography, ingredient focus"
+      product_grid: "2-3 columns"
+      image_ratio: "1:1 or 4:5"
+
+  health_beauty:
+    name: "Health & Beauty"
+    keywords: ["skincare", "beauty", "cosmetics", "wellness", "spa", "natural", "organic"]
+    aesthetic: "clean, luxurious, minimal"
+    typography:
+      heading: "elegant thin sans or modern serif"
+      body: "light, airy sans-serif"
+      recommended_fonts:
+        - { heading: "Cormorant", body: "Jost" }
+        - { heading: "Tenor Sans", body: "DM Sans" }
+        - { heading: "Libre Baskerville", body: "Karla" }
+    colors:
+      palette_style: "soft neutrals with sophisticated accents"
+      typical_primary: ["#f5f5f3", "#faf8f5", "#f0ebe3"]
+      typical_accent: ["#c9a87c", "#d4a5a5", "#7c9885"]
+    layout:
+      style: "lots of whitespace, product-focused"
+      product_grid: "2-4 columns"
+      image_ratio: "1:1 or 3:4"
+
+  electronics_tech:
+    name: "Electronics & Technology"
+    keywords: ["electronics", "tech", "gadget", "computer", "phone", "device", "smart"]
+    aesthetic: "sleek, modern, precise"
+    typography:
+      heading: "geometric sans-serif"
+      body: "technical sans-serif"
+      recommended_fonts:
+        - { heading: "Space Grotesk", body: "Inter" }
+        - { heading: "DM Sans", body: "IBM Plex Sans" }
+        - { heading: "Outfit", body: "Roboto" }
+    colors:
+      palette_style: "cool neutrals with tech accents"
+      typical_primary: ["#1a1a2e", "#16213e", "#0f0f0f"]
+      typical_accent: ["#0066cc", "#00d4aa", "#6366f1"]
+    layout:
+      style: "clean grids, product specs prominent"
+      product_grid: "3-4 columns"
+      image_ratio: "1:1 or 16:9"
+
+  home_garden:
+    name: "Home & Garden"
+    keywords: ["home", "furniture", "decor", "garden", "interior", "living", "kitchen"]
+    aesthetic: "warm, inviting, lifestyle-focused"
+    typography:
+      heading: "warm serif or friendly sans"
+      body: "readable, comfortable"
+      recommended_fonts:
+        - { heading: "DM Serif Display", body: "DM Sans" }
+        - { heading: "Fraunces", body: "Work Sans" }
+        - { heading: "Libre Baskerville", body: "Source Sans Pro" }
+    colors:
+      palette_style: "warm neutrals, natural tones"
+      typical_primary: ["#3d3d3d", "#5c5c5c", "#2b2b2b"]
+      typical_accent: ["#a67c52", "#7c8c6c", "#c4a77d"]
+    layout:
+      style: "room settings, lifestyle imagery"
+      product_grid: "2-3 columns"
+      image_ratio: "4:3 or 3:2"
+
+  promotional_products:
+    name: "Promotional & Custom Products"
+    keywords: ["custom", "promotional", "branded", "corporate", "logo", "merchandise", "swag"]
+    aesthetic: "professional, trustworthy, clean"
+    typography:
+      heading: "strong, confident sans-serif"
+      body: "highly legible"
+      recommended_fonts:
+        - { heading: "Poppins", body: "Inter" }
+        - { heading: "Raleway", body: "Open Sans" }
+        - { heading: "Montserrat", body: "Source Sans Pro" }
+    colors:
+      palette_style: "professional with brand flexibility"
+      typical_primary: ["#1e3a5f", "#2c3e50", "#34495e"]
+      typical_accent: ["#e74c3c", "#27ae60", "#f39c12"]
+    layout:
+      style: "product-centric, clear customization options"
+      product_grid: "3-4 columns"
+      image_ratio: "1:1"
+
+  sports_outdoors:
+    name: "Sports & Fitness"
+    keywords: ["sports", "fitness", "athletic", "gym", "training", "workout", "equipment"]
+    aesthetic: "dynamic, energetic, performance-focused"
+    typography:
+      heading: "bold, athletic sans-serif"
+      body: "clean, readable"
+      recommended_fonts:
+        - { heading: "Barlow Condensed", body: "Barlow" }
+        - { heading: "Bebas Neue", body: "Roboto" }
+        - { heading: "Anton", body: "Open Sans" }
+    colors:
+      palette_style: "high contrast, energetic"
+      typical_primary: ["#000000", "#1a1a1a", "#121212"]
+      typical_accent: ["#ff4444", "#00c853", "#ff9100"]
+    layout:
+      style: "action imagery, bold statements"
+      product_grid: "3-4 columns"
+      image_ratio: "1:1 or 16:9"
+
+  pets:
+    name: "Pet Supplies"
+    keywords: ["pet", "dog", "cat", "animal", "puppy", "kitten", "treats", "toys"]
+    aesthetic: "friendly, playful, trustworthy"
+    typography:
+      heading: "friendly rounded sans"
+      body: "warm, readable"
+      recommended_fonts:
+        - { heading: "Nunito", body: "Nunito Sans" }
+        - { heading: "Quicksand", body: "Open Sans" }
+        - { heading: "Comfortaa", body: "Lato" }
+    colors:
+      palette_style: "warm, friendly colors"
+      typical_primary: ["#4a6fa5", "#5b8a72", "#7b6b8d"]
+      typical_accent: ["#f4a261", "#e76f51", "#2a9d8f"]
+    layout:
+      style: "pet photography, category-focused"
+      product_grid: "3-4 columns"
+      image_ratio: "1:1"
+
+  jewelry_accessories:
+    name: "Jewelry & Accessories"
+    keywords: ["jewelry", "watches", "rings", "necklace", "bracelet", "earrings", "luxury"]
+    aesthetic: "luxurious, elegant, refined"
+    typography:
+      heading: "elegant serif or refined sans"
+      body: "sophisticated, light"
+      recommended_fonts:
+        - { heading: "Cormorant Garamond", body: "Jost" }
+        - { heading: "Playfair Display", body: "Raleway" }
+        - { heading: "Bodoni Moda", body: "Montserrat" }
+    colors:
+      palette_style: "luxurious neutrals with metallic accents"
+      typical_primary: ["#1a1a1a", "#2c2c2c", "#0d0d0d"]
+      typical_accent: ["#c9a050", "#b8860b", "#cd7f32"]
+    layout:
+      style: "high-quality closeups, minimal distractions"
+      product_grid: "2-3 columns"
+      image_ratio: "1:1 or 4:5"
+
+# Default fallback for undetected industries
+default:
+  name: "General E-Commerce"
+  aesthetic: "clean, professional, versatile"
+  typography:
+    heading: "modern sans-serif"
+    body: "readable sans-serif"
+    recommended_fonts:
+      - { heading: "Inter", body: "Inter" }
+      - { heading: "DM Sans", body: "DM Sans" }
+      - { heading: "Source Sans Pro", body: "Source Sans Pro" }
+  colors:
+    palette_style: "neutral and adaptable"
+    typical_primary: ["#1f2937", "#374151", "#111827"]
+    typical_accent: ["#3b82f6", "#10b981", "#f59e0b"]
+  layout:
+    style: "balanced, conventional"
+    product_grid: "3-4 columns"
+    image_ratio: "1:1"

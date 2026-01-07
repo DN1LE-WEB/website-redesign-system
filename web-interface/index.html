@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Redesign System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="header__title">Website Redesign System</h1>
+      <p class="header__subtitle">Generate professional e-commerce design options from any existing website</p>
+    </header>
+
+    <main class="main">
+      <form id="configForm" class="form">
+        <!-- Progress Indicator -->
+        <div class="progress">
+          <div class="progress__step progress__step--active" data-step="1">
+            <span class="progress__number">1</span>
+            <span class="progress__label">Website</span>
+          </div>
+          <div class="progress__line"></div>
+          <div class="progress__step" data-step="2">
+            <span class="progress__number">2</span>
+            <span class="progress__label">Settings</span>
+          </div>
+          <div class="progress__line"></div>
+          <div class="progress__step" data-step="3">
+            <span class="progress__number">3</span>
+            <span class="progress__label">Brand</span>
+          </div>
+          <div class="progress__line"></div>
+          <div class="progress__step" data-step="4">
+            <span class="progress__number">4</span>
+            <span class="progress__label">Industry</span>
+          </div>
+          <div class="progress__line"></div>
+          <div class="progress__step" data-step="5">
+            <span class="progress__number">5</span>
+            <span class="progress__label">Design</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Website URL -->
+        <section class="form-section form-section--active" data-step="1">
+          <div class="form-section__header">
+            <span class="form-section__step">Step 1</span>
+            <h2 class="form-section__title">Enter Customer Website</h2>
+            <p class="form-section__description">Provide the URL of the website you want to redesign</p>
+          </div>
+          <div class="form-section__content">
+            <div class="input-group">
+              <label for="websiteUrl" class="input-group__label">Website URL</label>
+              <div class="input-group__wrapper">
+                <span class="input-group__prefix">https://</span>
+                <input
+                  type="text"
+                  id="websiteUrl"
+                  name="websiteUrl"
+                  class="input-group__input"
+                  placeholder="example.com"
+                  required
+                >
+              </div>
+              <span class="input-group__error" id="urlError"></span>
+            </div>
+          </div>
+          <div class="form-section__actions">
+            <button type="button" class="btn btn--primary" data-next="2">Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 2: Crawl Settings -->
+        <section class="form-section" data-step="2">
+          <div class="form-section__header">
+            <span class="form-section__step">Step 2</span>
+            <h2 class="form-section__title">Crawl Settings</h2>
+            <p class="form-section__description">Configure how the system will analyze the website</p>
+          </div>
+          <div class="form-section__content">
+            <div class="radio-group">
+              <label class="radio-group__label">Crawl Scope</label>
+              <div class="radio-group__options">
+                <label class="radio-option">
+                  <input type="radio" name="crawlScope" value="full" checked>
+                  <span class="radio-option__control"></span>
+                  <span class="radio-option__content">
+                    <span class="radio-option__title">Full site crawl</span>
+                    <span class="radio-option__description">Recommended for comprehensive analysis</span>
+                  </span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="crawlScope" value="key-pages">
+                  <span class="radio-option__control"></span>
+                  <span class="radio-option__content">
+                    <span class="radio-option__title">Homepage + key pages only</span>
+                    <span class="radio-option__description">Faster analysis of main content</span>
+                  </span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="crawlScope" value="custom">
+                  <span class="radio-option__control"></span>
+                  <span class="radio-option__content">
+                    <span class="radio-option__title">Custom page selection</span>
+                    <span class="radio-option__description">Manually specify pages to analyze</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="custom-pages" id="customPages" style="display: none;">
+              <label for="customPagesInput" class="input-group__label">Custom Pages</label>
+              <textarea
+                id="customPagesInput"
+                name="customPages"
+                class="textarea"
+                rows="4"
+                placeholder="/about&#10;/products&#10;/contact"
+              ></textarea>
+              <span class="input-group__hint">Enter one page path per line</span>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-group__label">Extraction Options</label>
+              <div class="checkbox-group__options">
+                <label class="checkbox-option">
+                  <input type="checkbox" name="extractProducts" checked>
+                  <span class="checkbox-option__control"></span>
+                  <span class="checkbox-option__text">Extract product data</span>
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="downloadMedia" checked>
+                  <span class="checkbox-option__control"></span>
+                  <span class="checkbox-option__text">Download media assets</span>
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="analyzeBrand" checked>
+                  <span class="checkbox-option__control"></span>
+                  <span class="checkbox-option__text">Analyze brand elements</span>
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="auditSeo" checked>
+                  <span class="checkbox-option__control"></span>
+                  <span class="checkbox-option__text">Audit current SEO</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="form-section__actions">
+            <button type="button" class="btn btn--secondary" data-prev="1">Back</button>
+            <button type="button" class="btn btn--primary" data-next="3">Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 3: Brand Guidelines -->
+        <section class="form-section" data-step="3">
+          <div class="form-section__header">
+            <span class="form-section__step">Step 3</span>
+            <h2 class="form-section__title">Brand Guidelines</h2>
+            <p class="form-section__description">Optional: Provide existing brand assets or let us extract them</p>
+          </div>
+          <div class="form-section__content">
+            <div class="upload-area" id="brandGuideUpload">
+              <div class="upload-area__content">
+                <svg class="upload-area__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <p class="upload-area__text">Drop brand guide PDF here or <span class="upload-area__link">browse</span></p>
+                <p class="upload-area__hint">PDF, PNG, or JPG up to 10MB</p>
+              </div>
+              <input type="file" id="brandGuideFile" name="brandGuide" accept=".pdf,.png,.jpg,.jpeg" hidden>
+            </div>
+            <div class="upload-preview" id="uploadPreview" style="display: none;">
+              <span class="upload-preview__name" id="fileName"></span>
+              <button type="button" class="upload-preview__remove" id="removeFile">Remove</button>
+            </div>
+
+            <div class="divider">
+              <span class="divider__text">or enter manually</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="primaryColor" class="input-group__label">Primary Color</label>
+                <div class="color-input">
+                  <input type="color" id="primaryColorPicker" value="#1a1a1a">
+                  <input type="text" id="primaryColor" name="primaryColor" class="input-group__input" placeholder="#1a1a1a">
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="secondaryColor" class="input-group__label">Secondary Color</label>
+                <div class="color-input">
+                  <input type="color" id="secondaryColorPicker" value="#4a4a4a">
+                  <input type="text" id="secondaryColor" name="secondaryColor" class="input-group__input" placeholder="#4a4a4a">
+                </div>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="fontFamily" class="input-group__label">Primary Font Family</label>
+              <input type="text" id="fontFamily" name="fontFamily" class="input-group__input" placeholder="e.g., Inter, Roboto, Open Sans">
+            </div>
+
+            <div class="upload-area upload-area--small" id="logoUpload">
+              <div class="upload-area__content">
+                <svg class="upload-area__icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <p class="upload-area__text">Upload logo</p>
+              </div>
+              <input type="file" id="logoFile" name="logo" accept=".png,.jpg,.jpeg,.svg" hidden>
+            </div>
+            <div class="upload-preview" id="logoPreview" style="display: none;">
+              <span class="upload-preview__name" id="logoFileName"></span>
+              <button type="button" class="upload-preview__remove" id="removeLogoFile">Remove</button>
+            </div>
+          </div>
+          <div class="form-section__actions">
+            <button type="button" class="btn btn--secondary" data-prev="2">Back</button>
+            <button type="button" class="btn btn--primary" data-next="4">Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 4: Industry Selection -->
+        <section class="form-section" data-step="4">
+          <div class="form-section__header">
+            <span class="form-section__step">Step 4</span>
+            <h2 class="form-section__title">Industry Selection</h2>
+            <p class="form-section__description">Select the business industry for optimized design themes</p>
+          </div>
+          <div class="form-section__content">
+            <div class="select-group">
+              <label for="industry" class="input-group__label">Industry</label>
+              <select id="industry" name="industry" class="select">
+                <option value="auto">Auto-detect from website</option>
+                <option value="fashion_apparel">Fashion & Apparel</option>
+                <option value="outdoor_apparel">Outdoor & Adventure</option>
+                <option value="food_beverage">Food & Beverage</option>
+                <option value="health_beauty">Health & Beauty</option>
+                <option value="electronics_tech">Electronics & Technology</option>
+                <option value="home_garden">Home & Garden</option>
+                <option value="promotional_products">Promotional & Custom Products</option>
+                <option value="sports_outdoors">Sports & Fitness</option>
+                <option value="pets">Pet Supplies</option>
+                <option value="jewelry_accessories">Jewelry & Accessories</option>
+              </select>
+            </div>
+
+            <div class="industry-preview" id="industryPreview">
+              <div class="industry-preview__header">
+                <h3 class="industry-preview__title">Auto-detect</h3>
+              </div>
+              <p class="industry-preview__description">
+                The system will analyze the website content to automatically determine the most appropriate industry category and apply relevant design themes.
+              </p>
+            </div>
+          </div>
+          <div class="form-section__actions">
+            <button type="button" class="btn btn--secondary" data-prev="3">Back</button>
+            <button type="button" class="btn btn--primary" data-next="5">Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 5: Design Preferences -->
+        <section class="form-section" data-step="5">
+          <div class="form-section__header">
+            <span class="form-section__step">Step 5</span>
+            <h2 class="form-section__title">Design Preferences</h2>
+            <p class="form-section__description">Configure your design style and output options</p>
+          </div>
+          <div class="form-section__content">
+            <div class="radio-group">
+              <label class="radio-group__label">Design Style</label>
+              <div class="style-options">
+                <label class="style-option">
+                  <input type="radio" name="designStyle" value="classic" checked>
+                  <span class="style-option__card">
+                    <span class="style-option__preview style-option__preview--classic"></span>
+                    <span class="style-option__name">Classic</span>
+                    <span class="style-option__desc">Traditional, proven layouts</span>
+                  </span>
+                </label>
+                <label class="style-option">
+                  <input type="radio" name="designStyle" value="contemporary">
+                  <span class="style-option__card">
+                    <span class="style-option__preview style-option__preview--contemporary"></span>
+                    <span class="style-option__name">Contemporary</span>
+                    <span class="style-option__desc">Modern, clean aesthetic</span>
+                  </span>
+                </label>
+                <label class="style-option">
+                  <input type="radio" name="designStyle" value="bold">
+                  <span class="style-option__card">
+                    <span class="style-option__preview style-option__preview--bold"></span>
+                    <span class="style-option__name">Bold</span>
+                    <span class="style-option__desc">Statement-making designs</span>
+                  </span>
+                </label>
+                <label class="style-option">
+                  <input type="radio" name="designStyle" value="elegant">
+                  <span class="style-option__card">
+                    <span class="style-option__preview style-option__preview--elegant"></span>
+                    <span class="style-option__name">Elegant</span>
+                    <span class="style-option__desc">Refined, luxurious feel</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-group__label">Additional Options</label>
+              <div class="checkbox-group__options">
+                <label class="checkbox-option">
+                  <input type="checkbox" name="mobileFirst">
+                  <span class="checkbox-option__control"></span>
+                  <span class="checkbox-option__text">Prioritize mobile-first design</span>
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="darkMode">
+                  <span class="checkbox-option__control"></span>
+                  <span class="checkbox-option__text">Include dark mode variant</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="form-section__actions">
+            <button type="button" class="btn btn--secondary" data-prev="4">Back</button>
+            <button type="submit" class="btn btn--primary btn--large">
+              <span class="btn__text">Start Crawl & Analysis</span>
+              <svg class="btn__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+      </form>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <p class="loading-text" id="loadingText">Initializing crawler...</p>
+        <div class="loading-progress">
+          <div class="loading-progress__bar" id="loadingProgressBar"></div>
+        </div>
+        <p class="loading-status" id="loadingStatus">Connecting to website...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

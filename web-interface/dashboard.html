@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Website Redesign System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-app">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar__brand">
+                <h1>Redesign</h1>
+                <span>System</span>
+            </div>
+
+            <nav class="sidebar__nav">
+                <a href="#" class="nav-item nav-item--active" data-section="overview">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-section="projects">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span>Projects</span>
+                </a>
+                <a href="#" class="nav-item" data-section="designs">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>Designs</span>
+                </a>
+                <a href="#" class="nav-item" data-section="exports">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Exports</span>
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar__footer">
+                <a href="index.html" class="sidebar__new-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    New Project
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header__search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" placeholder="Search projects..." id="search-input">
+                </div>
+                <div class="header__actions">
+                    <button class="header__btn" id="btn-notifications" title="Notifications">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="header__user">
+                        <span>User</span>
+                        <div class="avatar">U</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content">
+                <!-- Overview Section -->
+                <section class="section section--active" id="section-overview">
+                    <div class="section__header">
+                        <h2>Dashboard Overview</h2>
+                        <p>Monitor your redesign projects at a glance</p>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-card__icon stat-card__icon--blue">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="stat-card__content">
+                                <span class="stat-card__value" id="stat-projects">0</span>
+                                <span class="stat-card__label">Total Projects</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__icon stat-card__icon--green">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                    <polyline points="2 17 12 22 22 17"></polyline>
+                                    <polyline points="2 12 12 17 22 12"></polyline>
+                                </svg>
+                            </div>
+                            <div class="stat-card__content">
+                                <span class="stat-card__value" id="stat-designs">0</span>
+                                <span class="stat-card__label">Design Variations</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__icon stat-card__icon--purple">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </div>
+                            <div class="stat-card__content">
+                                <span class="stat-card__value" id="stat-exports">0</span>
+                                <span class="stat-card__label">Exports Created</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__icon stat-card__icon--orange">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <div class="stat-card__content">
+                                <span class="stat-card__value" id="stat-pending">0</span>
+                                <span class="stat-card__label">In Progress</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Projects -->
+                    <div class="panel">
+                        <div class="panel__header">
+                            <h3>Recent Projects</h3>
+                            <a href="#" class="panel__link" data-section="projects">View all</a>
+                        </div>
+                        <div class="project-list" id="recent-projects">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="panel">
+                        <div class="panel__header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="quick-actions">
+                            <a href="index.html" class="quick-action">
+                                <div class="quick-action__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                </div>
+                                <span>New Project</span>
+                            </a>
+                            <button class="quick-action" id="action-import">
+                                <div class="quick-action__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="17 8 12 3 7 8"></polyline>
+                                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                                    </svg>
+                                </div>
+                                <span>Import Site Data</span>
+                            </button>
+                            <button class="quick-action" id="action-batch">
+                                <div class="quick-action__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="3" y1="9" x2="21" y2="9"></line>
+                                        <line x1="9" y1="21" x2="9" y2="9"></line>
+                                    </svg>
+                                </div>
+                                <span>Batch Export</span>
+                            </button>
+                            <button class="quick-action" id="action-quality">
+                                <div class="quick-action__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                    </svg>
+                                </div>
+                                <span>Quality Check</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Projects Section -->
+                <section class="section" id="section-projects">
+                    <div class="section__header">
+                        <h2>Projects</h2>
+                        <div class="section__actions">
+                            <div class="filter-group">
+                                <select id="filter-status" class="filter-select">
+                                    <option value="all">All Status</option>
+                                    <option value="crawling">Crawling</option>
+                                    <option value="analyzing">Analyzing</option>
+                                    <option value="generating">Generating</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                                <select id="filter-sort" class="filter-select">
+                                    <option value="recent">Most Recent</option>
+                                    <option value="name">Name A-Z</option>
+                                    <option value="status">Status</option>
+                                </select>
+                            </div>
+                            <a href="index.html" class="btn btn--primary">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                New Project
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="projects-grid" id="projects-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Designs Section -->
+                <section class="section" id="section-designs">
+                    <div class="section__header">
+                        <h2>Design Variations</h2>
+                        <div class="section__actions">
+                            <select id="filter-project" class="filter-select">
+                                <option value="all">All Projects</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="designs-grid" id="designs-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Exports Section -->
+                <section class="section" id="section-exports">
+                    <div class="section__header">
+                        <h2>Exports</h2>
+                        <div class="section__actions">
+                            <select id="filter-format" class="filter-select">
+                                <option value="all">All Formats</option>
+                                <option value="shopify">Shopify Theme</option>
+                                <option value="static">Static HTML</option>
+                                <option value="tokens">Design Tokens</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="exports-list" id="exports-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section class="section" id="section-settings">
+                    <div class="section__header">
+                        <h2>Settings</h2>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="settings-panel">
+                            <h3>Crawler Settings</h3>
+                            <div class="setting-item">
+                                <label for="setting-rate-limit">Rate Limit (requests/second)</label>
+                                <input type="number" id="setting-rate-limit" value="2" min="1" max="10">
+                            </div>
+                            <div class="setting-item">
+                                <label for="setting-max-pages">Max Pages to Crawl</label>
+                                <input type="number" id="setting-max-pages" value="50" min="1" max="500">
+                            </div>
+                            <div class="setting-item">
+                                <label for="setting-timeout">Request Timeout (seconds)</label>
+                                <input type="number" id="setting-timeout" value="30" min="5" max="120">
+                            </div>
+                            <div class="setting-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="setting-js-render" checked>
+                                    Enable JavaScript Rendering
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-panel">
+                            <h3>Design Generation</h3>
+                            <div class="setting-item">
+                                <label for="setting-variations">Default Variations Count</label>
+                                <input type="number" id="setting-variations" value="3" min="1" max="5">
+                            </div>
+                            <div class="setting-item">
+                                <label for="setting-default-style">Default Style</label>
+                                <select id="setting-default-style">
+                                    <option value="contemporary">Contemporary</option>
+                                    <option value="classic">Classic</option>
+                                    <option value="bold">Bold</option>
+                                    <option value="elegant">Elegant</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="setting-dark-mode">
+                                    Include Dark Mode Variant
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="setting-mobile-first" checked>
+                                    Mobile-First Design
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-panel">
+                            <h3>Export Settings</h3>
+                            <div class="setting-item">
+                                <label for="setting-export-format">Default Export Format</label>
+                                <select id="setting-export-format">
+                                    <option value="shopify">Shopify Theme</option>
+                                    <option value="static">Static HTML</option>
+                                    <option value="both">Both</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="setting-minify" checked>
+                                    Minify CSS/JS
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="setting-optimize-images" checked>
+                                    Optimize Images
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="setting-include-tokens">
+                                    Include Design Tokens
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-panel">
+                            <h3>Quality Checks</h3>
+                            <div class="setting-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="setting-check-accessibility" checked>
+                                    Accessibility (WCAG AA)
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="setting-check-seo" checked>
+                                    SEO Validation
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="setting-check-performance" checked>
+                                    Performance Audit
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="setting-check-responsive" checked>
+                                    Responsive Design
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn btn--secondary" id="btn-reset-settings">Reset to Defaults</button>
+                        <button class="btn btn--primary" id="btn-save-settings">Save Settings</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div class="modal" id="project-modal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content modal__content--large">
+            <div class="modal__header">
+                <h2 id="modal-project-title">Project Details</h2>
+                <button class="modal__close" id="close-project-modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal__body" id="modal-project-content">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quality Check Modal -->
+    <div class="modal" id="quality-modal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content modal__content--large">
+            <div class="modal__header">
+                <h2>Quality Checklist</h2>
+                <button class="modal__close" id="close-quality-modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal__body">
+                <div class="quality-checklist" id="quality-checklist">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--secondary" id="btn-run-quality">Run All Checks</button>
+                <button class="btn btn--primary" id="btn-export-report">Export Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

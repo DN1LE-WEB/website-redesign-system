@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Preview - Website Redesign System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+    <div class="preview-app">
+        <!-- Header -->
+        <header class="preview-header">
+            <div class="preview-header__brand">
+                <h1>Design Preview</h1>
+                <span class="preview-header__project" id="project-name">Loading...</span>
+            </div>
+            <div class="preview-header__actions">
+                <button class="btn btn--secondary" id="btn-compare">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Compare All
+                </button>
+                <button class="btn btn--primary" id="btn-export">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Export Selected
+                </button>
+            </div>
+        </header>
+
+        <div class="preview-layout">
+            <!-- Sidebar - Variation Selector -->
+            <aside class="preview-sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-section__title">Design Variations</h3>
+                    <div class="variation-list" id="variation-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-section__title">Page Preview</h3>
+                    <div class="page-list" id="page-list">
+                        <button class="page-item page-item--active" data-page="homepage">Homepage</button>
+                        <button class="page-item" data-page="collection">Collection</button>
+                        <button class="page-item" data-page="product">Product</button>
+                        <button class="page-item" data-page="cart">Cart</button>
+                        <button class="page-item" data-page="about">About</button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-section__title">Device Preview</h3>
+                    <div class="device-toggle">
+                        <button class="device-btn device-btn--active" data-device="desktop" title="Desktop">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </button>
+                        <button class="device-btn" data-device="tablet" title="Tablet">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </button>
+                        <button class="device-btn" data-device="mobile" title="Mobile">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-section__title">Theme Details</h3>
+                    <div class="theme-details" id="theme-details">
+                        <div class="theme-detail">
+                            <span class="theme-detail__label">Style</span>
+                            <span class="theme-detail__value" id="theme-style">-</span>
+                        </div>
+                        <div class="theme-detail">
+                            <span class="theme-detail__label">Primary Color</span>
+                            <div class="theme-detail__color">
+                                <span class="color-swatch" id="primary-swatch"></span>
+                                <span class="theme-detail__value" id="primary-color">-</span>
+                            </div>
+                        </div>
+                        <div class="theme-detail">
+                            <span class="theme-detail__label">Heading Font</span>
+                            <span class="theme-detail__value" id="heading-font">-</span>
+                        </div>
+                        <div class="theme-detail">
+                            <span class="theme-detail__label">Body Font</span>
+                            <span class="theme-detail__value" id="body-font">-</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Preview Area -->
+            <main class="preview-main">
+                <!-- Single Preview Mode -->
+                <div class="preview-frame-container" id="single-preview">
+                    <div class="preview-frame preview-frame--desktop" id="preview-frame">
+                        <div class="preview-frame__toolbar">
+                            <div class="preview-frame__dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="preview-frame__url" id="preview-url">preview.local</div>
+                            <div class="preview-frame__actions">
+                                <button class="preview-frame__btn" id="btn-refresh" title="Refresh">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23 4 23 10 17 10"></polyline>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                    </svg>
+                                </button>
+                                <button class="preview-frame__btn" id="btn-new-window" title="Open in new window">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <iframe id="preview-iframe" src="about:blank"></iframe>
+                    </div>
+                </div>
+
+                <!-- Compare Mode -->
+                <div class="compare-container" id="compare-preview" style="display: none;">
+                    <div class="compare-grid" id="compare-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Interactive Elements Panel -->
+        <div class="elements-panel" id="elements-panel">
+            <div class="elements-panel__header">
+                <h3>Interactive Elements</h3>
+                <button class="elements-panel__close" id="close-elements">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="elements-panel__content">
+                <div class="element-group">
+                    <h4>Buttons</h4>
+                    <div class="element-demo" id="demo-buttons">
+                        <button class="demo-btn demo-btn--primary">Primary Button</button>
+                        <button class="demo-btn demo-btn--secondary">Secondary Button</button>
+                        <button class="demo-btn demo-btn--text">Text Button</button>
+                    </div>
+                </div>
+                <div class="element-group">
+                    <h4>Form Inputs</h4>
+                    <div class="element-demo" id="demo-inputs">
+                        <input type="text" class="demo-input" placeholder="Text input">
+                        <select class="demo-select">
+                            <option>Select option</option>
+                            <option>Option 1</option>
+                            <option>Option 2</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="element-group">
+                    <h4>Cards</h4>
+                    <div class="element-demo" id="demo-cards">
+                        <div class="demo-card">
+                            <div class="demo-card__image"></div>
+                            <div class="demo-card__content">
+                                <h5>Product Title</h5>
+                                <p>$99.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="element-group">
+                    <h4>Typography</h4>
+                    <div class="element-demo" id="demo-typography">
+                        <h1 class="demo-heading">Heading 1</h1>
+                        <h2 class="demo-heading">Heading 2</h2>
+                        <h3 class="demo-heading">Heading 3</h3>
+                        <p class="demo-body">Body text paragraph with sample content.</p>
+                    </div>
+                </div>
+                <div class="element-group">
+                    <h4>Color Palette</h4>
+                    <div class="element-demo color-palette" id="demo-colors">
+                        <div class="color-block" id="color-primary">
+                            <span>Primary</span>
+                        </div>
+                        <div class="color-block" id="color-secondary">
+                            <span>Secondary</span>
+                        </div>
+                        <div class="color-block" id="color-accent">
+                            <span>Accent</span>
+                        </div>
+                        <div class="color-block" id="color-background">
+                            <span>Background</span>
+                        </div>
+                        <div class="color-block" id="color-text">
+                            <span>Text</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Elements Toggle Button -->
+        <button class="elements-toggle" id="elements-toggle" title="View Interactive Elements">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </button>
+
+        <!-- Export Modal -->
+        <div class="modal" id="export-modal">
+            <div class="modal__backdrop"></div>
+            <div class="modal__content">
+                <div class="modal__header">
+                    <h2>Export Design</h2>
+                    <button class="modal__close" id="close-export">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal__body">
+                    <div class="export-option">
+                        <input type="radio" name="export-format" value="shopify" id="export-shopify" checked>
+                        <label for="export-shopify">
+                            <strong>Shopify Theme</strong>
+                            <span>Complete Shopify 2.0 theme with Liquid templates</span>
+                        </label>
+                    </div>
+                    <div class="export-option">
+                        <input type="radio" name="export-format" value="static" id="export-static">
+                        <label for="export-static">
+                            <strong>Static HTML</strong>
+                            <span>Standalone HTML/CSS preview files</span>
+                        </label>
+                    </div>
+                    <div class="export-option">
+                        <input type="radio" name="export-format" value="css" id="export-css">
+                        <label for="export-css">
+                            <strong>CSS Only</strong>
+                            <span>Theme CSS with custom properties</span>
+                        </label>
+                    </div>
+                    <div class="export-option">
+                        <input type="radio" name="export-format" value="tokens" id="export-tokens">
+                        <label for="export-tokens">
+                            <strong>Design Tokens</strong>
+                            <span>JSON/SCSS design tokens for developers</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal__footer">
+                    <button class="btn btn--secondary" id="btn-cancel-export">Cancel</button>
+                    <button class="btn btn--primary" id="btn-confirm-export">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Export
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="preview.js"></script>
+</body>
+</html>

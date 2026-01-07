@@ -1,0 +1,81 @@
+# Crawler Configuration
+# Website Redesign System
+
+crawler:
+  # Rate limiting
+  requests_per_second: 2
+  delay_between_requests: 500  # milliseconds
+  max_concurrent_requests: 3
+
+  # Timeouts
+  page_timeout: 30000  # milliseconds
+  navigation_timeout: 60000
+
+  # Depth and limits
+  max_depth: 5
+  max_pages: 100
+  follow_external_links: false
+
+  # User agent
+  user_agent: "WebsiteRedesignBot/1.0 (+https://example.com/bot)"
+
+  # Respect robots.txt
+  respect_robots_txt: true
+
+  # JavaScript rendering
+  render_javascript: true
+  wait_for_network_idle: true
+
+extraction:
+  # Content types to extract
+  extract_text: true
+  extract_images: true
+  extract_videos: false
+  extract_documents: false
+
+  # Asset download settings
+  download_images: true
+  max_image_size: 5242880  # 5MB
+  image_formats: [".jpg", ".jpeg", ".png", ".webp", ".svg", ".gif"]
+
+  # Structured data
+  extract_json_ld: true
+  extract_microdata: true
+  extract_open_graph: true
+
+  # E-commerce specific
+  detect_products: true
+  extract_prices: true
+  extract_reviews: true
+
+brand_analysis:
+  # Color extraction
+  extract_colors: true
+  color_sample_count: 10
+
+  # Typography
+  extract_fonts: true
+  analyze_font_weights: true
+
+  # Logo detection
+  detect_logo: true
+  logo_selectors:
+    - "header img"
+    - ".logo"
+    - "[class*='logo']"
+    - "a[href='/'] img"
+
+output:
+  # Output directory
+  base_path: "./output/crawled-data"
+
+  # File formats
+  save_html: true
+  save_screenshots: true
+  screenshot_viewport:
+    width: 1920
+    height: 1080
+
+  # Data format
+  data_format: "json"
+  pretty_print: true
